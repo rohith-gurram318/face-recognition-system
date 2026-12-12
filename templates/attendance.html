@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block heading %}Attendance{% endblock %}
+{% block content %}<section class="panel"><div class="section-head"><div><span class="eyebrow">LOCAL RECORDS</span><h3>Attendance history</h3></div><a class="btn btn-accent" href="{{ url_for('attendance.export_attendance') }}">Export CSV ↓</a></div>
+<div class="table-responsive"><table class="table table-dark table-hover"><thead><tr><th>Name</th><th>Participant ID</th><th>Date</th><th>Recorded at</th></tr></thead><tbody>
+{% for row in records %}<tr><td>{{ row.person.full_name }}</td><td>{{ row.person.person_code }}</td><td>{{ row.attendance_date }}</td><td>{{ row.recorded_at.strftime("%H:%M:%S") }}</td></tr>{% else %}<tr><td colspan="4">No attendance records yet.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}

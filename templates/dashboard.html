@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Dashboard | FACE AI{% endblock %}
+{% block heading %}Overview{% endblock %}
+{% block content %}
+<section class="welcome panel"><div><span class="eyebrow">CONTROL CENTER</span><h2>Welcome to your recognition workspace.</h2><p>Manage voluntary enrollment and verify enrolled participants locally.</p><a class="btn btn-accent" href="{{ url_for('recognition.recognition_page') }}">Open recognition →</a></div><div class="orb">◉</div></section>
+<div class="stats-grid">
+ <div class="stat-card"><span>REGISTERED USERS</span><strong>{{ total_users }}</strong><small>All saved profiles</small></div>
+ <div class="stat-card"><span>CONSENTED PROFILES</span><strong>{{ consented_users }}</strong><small>Opt-in participants</small></div>
+ <div class="stat-card"><span>ATTENDANCE RECORDS</span><strong>{{ attendance_today }}</strong><small>Recorded entries</small></div>
+</div>
+<div class="section-head"><div><span class="eyebrow">QUICK ACTIONS</span><h3>Workspace tools</h3></div></div>
+<div class="action-grid">
+ <a class="action-card" href="{{ url_for('registration.register_page') }}"><b>＋</b><h4>Register a face</h4><p>Enroll a consenting participant.</p></a>
+ <a class="action-card" href="{{ url_for('recognition.recognition_page') }}"><b>◎</b><h4>Start recognition</h4><p>Use the local camera to check a match.</p></a>
+ <a class="action-card" href="{{ url_for('users.users_page') }}"><b>♙</b><h4>Manage users</h4><p>Review or delete stored profiles.</p></a>
+ <a class="action-card" href="{{ url_for('attendance.attendance_page') }}"><b>▤</b><h4>Attendance</h4><p>View and export daily records.</p></a>
+</div>
+<div class="notice"><b>Privacy reminder</b><span>Camera use requires browser permission. Only enroll people who understand and agree to this specific use. Provide a manual alternative.</span></div>
+{% endblock %}

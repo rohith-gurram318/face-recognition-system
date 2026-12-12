@@ -1,0 +1,14 @@
+# FACE AI dependencies
+# Recommended Python version: 3.12 (64-bit)
+#
+# This project uses OpenCV's contrib modules (cv2.face / LBPH).
+# The headless build is sufficient because camera capture happens in the browser
+# and the Flask server does not open native OpenCV GUI windows.
+
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+Flask-WTF>=1.2,<2.0
+python-dotenv>=1.0,<2.0
+numpy>=1.26,<3.0
+opencv-contrib-python-headless>=4.9,<5.0
+pytest>=8.0,<9.0

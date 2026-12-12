@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block heading %}User management{% endblock %}
+{% block content %}<section class="panel"><div class="section-head"><div><span class="eyebrow">CONSENTED PROFILES</span><h3>Registered participants</h3></div><a class="btn btn-accent" href="{{ url_for('registration.register_page') }}">＋ Add participant</a></div>
+<div class="table-responsive"><table class="table table-dark table-hover"><thead><tr><th>Name</th><th>Participant ID</th><th>Consent</th><th>Samples</th><th>Added</th><th>Action</th></tr></thead><tbody>
+{% for person in people %}<tr><td>{{ person.full_name }}</td><td>{{ person.person_code }}</td><td><span class="tag">{{ "Granted" if person.consent_given else "Not granted" }}</span></td><td>{{ person.samples_count }}</td><td>{{ person.created_at.strftime("%d %b %Y") }}</td><td><form method="post" action="{{ url_for('users.delete_user', person_id=person.id) }}" onsubmit="return confirm('Delete this profile and its face samples?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="6">No participants enrolled yet.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block heading %}Live recognition{% endblock %}
+{% block content %}
+<div class="two-col">
+ <section class="panel"><span class="eyebrow">LOCAL CAMERA</span><h3>Recognition preview</h3>
+  <video id="camera-video" autoplay playsinline muted></video><canvas id="camera-canvas" hidden></canvas>
+  <div class="button-row"><button class="btn btn-outline-light" id="camera-start" type="button">Start camera</button><button class="btn btn-outline-light" id="camera-stop" type="button">Stop</button><button class="btn btn-accent" id="recognize-now" type="button">Recognize now</button></div>
+  <small>Recognition runs only when you press the button. Avoid using it to make consequential decisions.</small>
+ </section>
+ <section class="panel result-panel"><span class="eyebrow">MATCH RESULT</span><h3 id="match-name">Waiting for camera</h3><p id="match-detail">Start the camera, then press Recognize now.</p><div class="result-symbol">◎</div></section>
+</div>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/camera.js') }}"></script><script src="{{ url_for('static', filename='js/recognition.js') }}"></script>{% endblock %}

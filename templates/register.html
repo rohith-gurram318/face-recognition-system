@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block heading %}Face registration{% endblock %}
+{% block content %}
+<div class="two-col">
+ <section class="panel"><span class="eyebrow">STEP 01 · PARTICIPANT DETAILS</span><h3>Enroll with consent</h3>
+  <form id="register-form">
+   <label>Full name</label><input class="form-control" name="full_name" required maxlength="120">
+   <label>Unique participant ID</label><input class="form-control" name="person_code" required maxlength="40">
+   <label class="consent"><input type="checkbox" id="consent" required> I confirm this participant has been informed about local face-image processing and has explicitly agreed to enrollment.</label>
+   <button class="btn btn-accent" type="submit">Save consented profile</button>
+  </form><p id="register-status" class="status-text"></p>
+ </section>
+ <section class="panel"><span class="eyebrow">STEP 02 · CAMERA CAPTURE</span><h3>Capture one face</h3>
+  <video id="camera-video" autoplay playsinline muted></video>
+  <canvas id="camera-canvas" hidden></canvas>
+  <div class="button-row"><button class="btn btn-outline-light" id="camera-start" type="button">Start camera</button><button class="btn btn-outline-light" id="camera-stop" type="button">Stop</button><button class="btn btn-accent" id="capture-register" type="button">Capture & register</button></div>
+  <small>Use good lighting, face the camera, and ensure only one person is visible.</small>
+ </section>
+</div>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/camera.js') }}"></script><script src="{{ url_for('static', filename='js/registration.js') }}"></script>{% endblock %}
